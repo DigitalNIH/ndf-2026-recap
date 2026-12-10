@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A 3D recap of the Neural Digital Frontiers 2026 annual event, hosted by BIOS in Cambridge on 8 December 2026. Pick a session along the top, or let it play, and the view flies across a model of the city to that venue, opens its room and shows the photos from that session. Navy and soft grey with light uppercase headings and a green rule. Also an interactive agenda, event walkthrough or 3D venue tour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Lora:ital,wght@1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE the BIOS event deck, continued: calm, light, precise
    IDEA a model of Cambridge you step through session by session; each venue opens into its room, the photos sit beside it
@@ -28,7 +28,7 @@ button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 </head>
 <body>
 <style>
-.app{display:grid;height:100%;grid-template-columns:minmax(0,1fr) clamp(400px,46vw,980px);grid-template-rows:auto minmax(0,1fr)}
+.app{display:grid;height:100%;--pw:clamp(520px,70vw,1600px);grid-template-columns:minmax(0,1fr) var(--pw);position:relative;transition:grid-template-columns .35s;grid-template-rows:auto minmax(0,1fr)}
 .top{grid-column:1/3;display:flex;align-items:stretch;gap:22px;padding:0 20px;border-bottom:1px solid var(--line);position:relative;background:var(--bg)}
 .top .bios{height:20px;align-self:center;flex:none}
 .ev{align-self:center;font:400 13px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;padding-right:22px;border-right:1px solid var(--line)}
@@ -49,7 +49,10 @@ button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 .tnav button:disabled{opacity:.3;cursor:default}
 #bSign{align-self:center;flex:none;height:36px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:0 14px;cursor:pointer;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 #bSign:hover{background:var(--sig);border-color:var(--sig);color:#00053d}
-#signup{margin-top:30px;border:1px solid var(--line);background:var(--soft);padding:20px 20px 22px;scroll-margin:20px}
+#signup{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:30px 30px 32px;width:min(560px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,5,61,.3)}
+#signup::backdrop{background:rgba(0,5,61,.55)}
+#signup #sgx{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;border:0;background:none;color:var(--ink);font:300 26px/1 var(--disp);cursor:pointer;justify-self:auto}
+#signup #sgx:hover{background:var(--soft);color:var(--ink);border:0}
 #signup h2{margin:0;font:300 24px/1.1 var(--disp);text-transform:uppercase}
 #signup p{margin:8px 0 0;font-size:15px;color:var(--mute);max-width:52ch}
 #signup form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
@@ -60,7 +63,7 @@ button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 #signup button:hover{background:var(--sig);border-color:var(--sig);color:#00053d}
 #sgmsg{grid-column:1/-1;margin:0!important;color:var(--ink)!important}
 #sgmsg a{color:inherit}
-@media (max-width:1100px){#bSign{display:none}}
+@media (max-width:700px){#bSign{padding:0 10px;font-size:10px}}
 @media (max-width:600px){#signup form{grid-template-columns:1fr}}
 #prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--sig);opacity:.55;pointer-events:none}
 @media (max-width:860px){.ev{display:none}.top{gap:14px;padding:0 12px}}
@@ -137,8 +140,7 @@ button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
   <div class="logos"><span>Hosted by</span><span class="lg bios" role="img" aria-label="BIOS"></span><i></i><span>Supported by</span><span class="lg dnih" role="img" aria-label="digital NIH"></span><span class="lg car" role="img" aria-label="Cambridge Applied Research"></span></div>
   <div class="cam">
     <button id="bRec"><span>Recentre</span></button>
-    <button id="bPrev" aria-label="Previous session"><span>←</span></button>
-    <button id="bNext" aria-label="Next session"><span>Next →</span></button>
+    <button id="bPrev" hidden></button><button id="bNext" hidden></button>
   </div>
   <div id="load">Building the model of Cambridge…</div>
 </div>
@@ -164,6 +166,118 @@ h3{font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;c
 .phb img{width:100%;height:100%;object-fit:cover;display:block}
 .phb:hover img{opacity:.85}
 .next{list-style:none;margin:0;padding:0}
+.sum{font:400 clamp(20px,1.9vw,27px)/1.22 var(--disp);margin:18px 0 0;max-width:30ch;text-wrap:balance}
+.txt{font-size:16px;line-height:1.5;margin:12px 0 0;max-width:62ch;color:var(--ink)}
+.pts{list-style:none;margin:14px 0 0;padding:0;max-width:62ch}
+.pts li{padding:10px 0 10px 16px;border-left:2px solid var(--sig);font-size:16px;line-height:1.45}
+.pts li+li{margin-top:8px}
+.pts b{display:block;font-weight:600}
+.plogo{display:flex;align-items:center;height:44px;margin-bottom:10px}
+.plogo{height:40px;margin-bottom:12px}
+.plogo img{height:100%;width:auto;max-width:200px;object-fit:contain;object-position:left center;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .plogo img{background:#f1f1ef;padding:6px 10px;box-sizing:content-box}}
+:root[data-theme=dark] .plogo img{background:#f1f1ef;padding:6px 10px;box-sizing:content-box}
+.q{margin:18px 0 0;padding:2px 0 2px 18px;border-left:3px solid var(--sig);max-width:56ch}
+.q blockquote{margin:0;font:italic 400 clamp(20px,1.75vw,26px)/1.32 'Lora',Georgia,serif;text-wrap:pretty}
+.q figcaption{margin-top:8px;font:400 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.cover .hook{margin:12px 0 0;font:300 clamp(30px,3.3vw,50px)/1.05 var(--disp);text-transform:none;letter-spacing:-.01em;max-width:19ch;text-wrap:balance}
+.cover .stand{font:italic 400 20px/1.45 'Lora',Georgia,serif;margin:16px 0 0;max-width:54ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{background:var(--ink);color:var(--bg);padding:16px 16px 18px}
+.stats b{display:block;font:300 clamp(30px,3vw,46px)/1 var(--disp);color:var(--sig);white-space:nowrap}
+.stats span{display:block;margin-top:10px;font-size:14px;line-height:1.35}
+.mom .row{font-size:16px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.row2{height:46px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.row2.alt{background:none;color:var(--ink)}
+.row2:hover{background:var(--sig);border-color:var(--sig);color:#00053d}
+@media (max-width:600px){.stats{grid-template-columns:1fr}}
+@container (max-width:819px){.bn{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.25);padding-top:18px}}
+.stage{container-type:inline-size}
+@container (max-width:560px){.logos>span:not(.lg),.logos>i{display:none}.logos{gap:12px}}
+.app.narrow{--pw:clamp(380px,34vw,620px)}
+#bPrev,#bNext{display:none!important}
+#bWide{position:absolute;z-index:6;top:calc(50% + 28px);right:var(--pw);transform:translate(50%,-50%);width:34px;height:54px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;border-radius:17px;box-shadow:0 2px 10px rgba(0,5,61,.12);transition:right .35s}
+#bWide svg{width:16px;height:16px;transition:transform .3s}
+.app.narrow #bWide svg{transform:rotate(180deg)}
+#bWide:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{container-type:inline-size;padding:26px 30px 44px}
+.sgrid{margin-top:22px}
+.sgrid h3:first-child{margin-top:0}
+.sgrid .pcol h3,.sgrid .ccol+.ccol h3{margin-top:24px}
+.sess .sum{margin-top:6px}
+.sum.big{font-size:clamp(28px,3vw,44px);line-height:1.12;max-width:20ch;margin-top:14px}
+.txt.big{font-size:clamp(18px,1.5vw,22px);line-height:1.5;margin-top:24px;max-width:40ch}
+.who{font:italic 400 19px/1.3 'Lora',Georgia,serif}
+.cover .cta{margin-top:20px}
+.cover .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (min-width:720px){
+ .sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 34px;align-items:start}
+ .cover .sgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .scol{position:sticky;top:0}
+ .sgrid h3,.sgrid .pcol h3,.sgrid .ccol+.ccol h3{margin-top:0}
+ .ccol h3:not(:first-child){margin-top:26px}
+ .cover .hook{max-width:24ch}
+ .cover .stand{max-width:62ch}
+}
+
+.app.over:not(.narrow){--pw:clamp(520px,76vw,1700px)}
+.q figcaption{display:flex;align-items:center;gap:10px}
+.q figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.hero{display:grid;gap:26px}
+.cover .hook{font-size:clamp(32px,4vw,62px);max-width:17ch}
+.cover .stand{max-width:50ch}
+.emil{margin:0;align-self:start;border-top:3px solid var(--sig);padding-top:18px;position:relative}
+.emil img{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--sig)}
+.emil blockquote{margin:16px 0 0;font:italic 400 clamp(19px,1.6vw,24px)/1.35 'Lora',Georgia,serif}
+.emil figcaption{margin-top:12px;font:400 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.emil figcaption b{display:block;color:var(--ink);font-weight:500}
+.band{margin-top:34px;background:var(--ink);color:var(--bg);padding:24px 26px 26px;display:grid;gap:20px 30px}
+.band h3{border:0;margin:0;padding:0 0 10px;color:var(--sig)}
+.band p{margin:0;font-size:16px;line-height:1.5;max-width:58ch}
+.band p+p{margin-top:10px}
+.bn b{display:block;font:300 clamp(40px,4.4vw,68px)/1 var(--disp);color:var(--sig);white-space:nowrap}
+.bn{border-left:1px solid rgba(255,255,255,.25);padding-left:30px}
+.bn .bk{display:block;font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sig);margin-bottom:8px}
+.band .bn p{margin:12px 0 0;font-size:19px;line-height:1.4;max-width:24ch}
+.bn em{font-style:normal;color:var(--sig);font-weight:500;white-space:nowrap}
+.mh{margin-top:34px}
+.mgrid{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mcard.row{display:flex;flex-direction:column;align-items:flex-start;gap:0;height:100%;padding:16px 16px 14px;border:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font-size:15px;transition:border-color .2s,background .2s}
+.mcard:hover{border-color:var(--ink);background:var(--soft)}
+.mn{font:300 30px/1 var(--disp);color:var(--sig2)}
+.mw{margin-top:10px;font:400 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.mt{margin-top:8px;font-size:16px;line-height:1.4;flex:1}
+.mgo{margin-top:12px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.mcard:hover .mgo{color:var(--ink)}
+@container (min-width:820px){
+ .hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:44px}
+ .emil{margin-top:30px}
+ .band{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+ .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (min-width:720px){
+ .sgrid.stack{display:block}
+ .sgrid.stack .scol{position:static}
+ .sgrid.stack .pcol h3{margin-top:34px}
+ .sgrid.stack .phg{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sgrid.stack .phg>:first-child{grid-column:auto;aspect-ratio:4/3}
+ .sgrid.stack .sum.big{max-width:28ch}
+ .sgrid.stack .txt.big{max-width:60ch}
+}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.pcard.row{display:block;position:relative;padding:0;border:0;background:var(--soft);overflow:hidden;cursor:pointer;aspect-ratio:16/10;width:100%}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pcard:hover img{transform:scale(1.03)}
+.pcard span{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 14px;background:linear-gradient(transparent,rgba(0,5,61,.78) 45%,rgba(0,5,61,.94));color:#f1f1ef;text-align:left;font-size:16px;line-height:1.35}
+.pcard span b{display:block;font:400 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#32ebb3;margin-bottom:3px}
+.cover .band{margin-top:34px}
+@container (max-width:560px){.pair{grid-template-columns:1fr}}
+@media (min-width:861px){#phase,#nextl{display:none}.hud #when{background:rgba(241,241,239,.82);padding:5px 9px;display:inline-block}}
+@media (max-width:860px){#bWide{display:none}.panel{padding:20px 14px 40px}}
+
+
 .next li+li{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:10px 0;width:100%;border:0;background:none;text-align:left;cursor:pointer;font-size:15px;color:var(--mute)}
 .row time{font:400 12px/1.8 var(--mono);white-space:nowrap}
@@ -179,9 +293,9 @@ h3{font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;c
  .panel{border-left:0;border-top:1px solid var(--line);overflow:visible;padding:20px 14px 40px}
 }
 </style>
+<button id="bWide" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <aside class="panel" aria-label="Session and photos"><div id="pbody"><div class="card"><div class="when">Cambridge · 8 December 2026</div><h2>Neural Digital Frontiers</h2></div></div>
-<section id="signup" aria-labelledby="sgh"><h2 id="sgh">Sign up for the next event</h2><p>Leave your details and we’ll be in touch when the next event is announced.</p>
-<form id="sgf"><label>Full name<input id="sgn" name="name" autocomplete="name" required></label><label>Email address<input id="sge" name="email" type="email" autocomplete="email" required></label><button type="submit">Sign up</button><p id="sgmsg" role="status" hidden></p></form></section></aside>
+</aside>
 </div>
 
 <style>
@@ -195,6 +309,8 @@ h3{font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;c
 #lbx img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 #lbcap{font-size:15px;text-align:center;max-width:70ch;margin:0 auto;min-height:1.45em}
 </style>
+<dialog id="signup" aria-labelledby="sgh"><button id="sgx" type="button" aria-label="Close">×</button><h2 id="sgh">Sign up for the next event</h2><p>Leave your details and we’ll be in touch when the next event is announced.</p>
+<form id="sgf"><label>Full name<input id="sgn" name="name" autocomplete="name" required></label><label>Email address<input id="sge" name="email" type="email" autocomplete="email" required></label><button type="submit">Sign up</button><p id="sgmsg" role="status" hidden></p></form></dialog>
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo" hidden>
   <div class="bar"><span id="lbt"></span><button id="lbp" aria-label="Previous photo">←</button><button id="lbn" aria-label="Next photo">→</button><button id="lbc">Close</button></div>
   <figure><img id="lbi" alt=""></figure>
@@ -221,31 +337,71 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
    One list per stop id. Put the image files in photos/ beside this page and add entries like
    {src:'photos/welcome-1.jpg',alt:'What the photo shows',cap:'Optional caption'} */
 const PHOTOS={
- 'welcome':[{src:'photos/welcome-1.jpg',alt:'The welcome slide on screen in the oak-panelled room at the Hobson, with a Christmas tree beside it'},{src:'photos/welcome-2.jpg',alt:'The opening talk, with the slide reading Towards N of 1 Medicines'},{src:'photos/welcome-3.jpg',alt:'A speaker presenting to the table beside stained-glass windows'},{src:'photos/welcome-4.jpg',alt:'Guests in discussion around the table'},{src:'photos/welcome-5.jpg',alt:'A guest making a point during the discussion, in front of the stained-glass windows'}],
+ 'welcome':[{src:'photos/welcome-7.jpg',alt:'Emil Hewage presenting beside a slide reading Why: global AI operating system for neural therapies'},{src:'photos/welcome-6.jpg',alt:'Emil Hewage beside the welcome slide for Neural Digital Frontiers, 2026 annual event and dinner'},{src:'photos/welcome-1.jpg',alt:'The welcome slide on screen in the oak-panelled room at the Hobson, with a Christmas tree beside it'},{src:'photos/welcome-2.jpg',alt:'The opening talk, with the slide reading Towards N of 1 Medicines'},{src:'photos/welcome-8.jpg',alt:"Emil Hewage speaking, with the next talk's title slide on screen behind him"},{src:'photos/welcome-3.jpg',alt:'A speaker presenting to the table beside stained-glass windows'}],
  'mark-slack':[{src:'photos/mark-slack-1.jpg',alt:'Dr Mark Slack presenting beside his opening slide, The Health Economics of Surgery'},{src:'photos/mark-slack-2.jpg',alt:'Dr Mark Slack presenting to the table, with a slide on reductions in complications and deaths'},{src:'photos/mark-slack-3.jpg',alt:'Guests listening along the window side of the room'},{src:'photos/mark-slack-4.jpg',alt:'Dr Mark Slack talking through a slide to guests at the table'},{src:'photos/mark-slack-5.jpg',alt:'Guests listening by the stained-glass windows'},{src:'photos/mark-slack-6.jpg',alt:'A guest speaking during the discussion'},{src:'photos/mark-slack-7.jpg',alt:'A guest asking a question from the table'},{src:'photos/mark-slack-8.jpg',alt:'Dr Mark Slack taking questions, with the Christmas tree behind'},{src:'photos/mark-slack-9.jpg',alt:'Dr Mark Slack closing his talk beside a thank-you slide showing a surgical robot'}],
- 'office-tour':[{src:"photos/office-tour-1.jpg",alt:"The Neurotune demo in the BIOS office: a guest wearing an EEG cap, with the session shown on a screen"},{src:"photos/office-tour-2.jpg",alt:"A framed sign reading Welcome to the Neurotune demo"},{src:"photos/office-tour-3.jpg",alt:"A presenter talking through a 3D walkthrough of the office on a large screen"},{src:"photos/office-tour-4.jpg",alt:"Guests watching the 3D walkthrough on screen beside a BIOS banner"},{src:"photos/office-tour-5.jpg",alt:"Guests holding handouts during the walkthrough"},{src:"photos/office-tour-6.jpg",alt:"An EEG cap being fitted on a guest for the Neurotune demo"},{src:"photos/office-tour-7.jpg",alt:"Two of the team fitting and explaining the EEG cap"},{src:"photos/office-tour-8.jpg",alt:"Setting up the nerve stimulation device on a guest’s forearm"},{src:"photos/office-tour-9.jpg",alt:"The guest in the EEG cap smiling during the demo"},{src:"photos/office-tour-10.jpg",alt:"Guests watching from their seats"},{src:"photos/office-tour-11.jpg",alt:"A presenter beside the guest in the EEG cap, with the session timer on screen"},{src:"photos/office-tour-12.jpg",alt:"A guest pointing something out during the session"},{src:"photos/office-tour-13.jpg",alt:"A speaker gesturing while explaining, with guests seated behind"},{src:"photos/office-tour-14.jpg",alt:"A guest laughing in conversation"},{src:"photos/office-tour-15.jpg",alt:"A presenter explaining results in front of a screen of signal charts"},{src:"photos/office-tour-16.jpg",alt:"A guest asking a question beneath the blue nerve artwork"}],
- 'lunch':[{src:'photos/lunch-1.jpg',alt:'Guests talking in the brick courtyard at The Hobson, with a tree strung with lights behind them'},{src:'photos/lunch-2.jpg',alt:'Guests helping themselves to sandwiches at the lunch buffet'},{src:'photos/lunch-3.jpg',alt:'Two guests eating and chatting beside a brick archway'},{src:'photos/lunch-4.jpg',alt:'Guests with plates of food among the plants in the courtyard'}],'presentations':[{src:'photos/presentations-1.jpg',alt:'A speaker at the table beside a slide titled The Problem: Blood Pressure is Poorly Measured'},{src:'photos/presentations-2.jpg',alt:'A presenter beside a slide on clinical trials recruiting from the same small number of sites and patients'},{src:'photos/presentations-3.jpg',alt:'A presenter beside a slide titled Three revenue streams per hospital location'},{src:'photos/presentations-4.jpg',alt:'Two presenters in conversation in front of the screen in the panelled room'},{src:'photos/presentations-5.jpg',alt:'A presenter beside the opening slide, Introduction to Project Galeazzi, the Galvani investment opportunity'}],'lab-tour':[{src:'photos/lab-tour-1.jpg',alt:'Guests walking through a laboratory past benches and incubators'},{src:'photos/lab-tour-2.jpg',alt:'The tour group standing around a steel bench in a lab, smiling for the camera'},{src:'photos/lab-tour-3.jpg',alt:'Guests in a white corridor listening to a researcher explain the work'},{src:'photos/lab-tour-4.jpg',alt:'Guests gathered around a researcher at a desk showing results on a screen'},{src:'photos/lab-tour-5.jpg',alt:'A researcher showing a small device to guests in a lab doorway'}],'evening-reception':[{src:'photos/evening-reception-1.jpg',alt:'Guests chatting by the bar at the evening reception'},{src:'photos/evening-reception-2.jpg',alt:'Two guests talking over glasses of sparkling wine'},{src:'photos/evening-reception-3.jpg',alt:'Guests in conversation near the bar'},{src:'photos/evening-reception-4.jpg',alt:'A speaker addressing the dinner beside a screen reading Neural Digital Frontiers, welcoming Dr Jacques Carolan'},{src:'photos/evening-reception-5.jpg',alt:'The speaker smiling with guests at the dinner table, in front of the bookshelves'},{src:'photos/evening-reception-6.jpg',alt:'Guests in paper crowns at the dinner table beside the Christmas tree'},{src:'photos/evening-reception-7.jpg',alt:'Guests talking over dinner, one in a paper crown'},{src:'photos/evening-reception-8.jpg',alt:'Two guests puzzling over something at the candlelit table'},{src:'photos/evening-reception-9.jpg',alt:'Guests in paper crowns deep in conversation at dinner'},{src:'photos/evening-reception-10.jpg',alt:'A guest mid-conversation at the dinner'}]};
+ 'office-tour':[{src:'photos/office-tour-17.jpg',alt:'Emil Hewage talking guests through the demonstration at the BIOS office'},{src:"photos/office-tour-1.jpg",alt:"The NeuroTune demo in the BIOS office: a person wearing an EEG cap, with the session shown on a screen"},{src:"photos/office-tour-2.jpg",alt:"A framed sign reading Welcome to the NeuroTune demo"},{src:"photos/office-tour-3.jpg",alt:"A presenter talking through a 3D walkthrough of the office on a large screen"},{src:"photos/office-tour-4.jpg",alt:"Guests watching the 3D walkthrough on screen beside a BIOS banner"},{src:"photos/office-tour-5.jpg",alt:"Guests holding handouts during the walkthrough"},{src:"photos/office-tour-6.jpg",alt:"An EEG cap being fitted on a guest for the NeuroTune demo"},{src:"photos/office-tour-7.jpg",alt:"Two of the team fitting and explaining the EEG cap"},{src:"photos/office-tour-8.jpg",alt:"Setting up the nerve stimulation device on a guest’s forearm"},{src:"photos/office-tour-9.jpg",alt:"The guest in the EEG cap smiling during the demo"},{src:"photos/office-tour-10.jpg",alt:"Guests watching from their seats"},{src:"photos/office-tour-11.jpg",alt:"A presenter beside the guest in the EEG cap, with the session timer on screen"},{src:"photos/office-tour-12.jpg",alt:"A guest pointing something out during the session"},{src:"photos/office-tour-13.jpg",alt:"A speaker gesturing while explaining, with guests seated behind"},{src:"photos/office-tour-14.jpg",alt:"A guest laughing in conversation"},{src:"photos/office-tour-15.jpg",alt:"A presenter explaining results in front of a screen of signal charts"},{src:"photos/office-tour-16.jpg",alt:"A guest asking a question beneath the blue nerve artwork"}],
+ 'lunch':[{src:'photos/lunch-1.jpg',alt:'Guests talking in the brick courtyard at The Hobson, with a tree strung with lights behind them'},{src:'photos/lunch-2.jpg',alt:'Guests helping themselves to sandwiches at the lunch buffet'},{src:'photos/lunch-3.jpg',alt:'Two guests eating and chatting beside a brick archway'},{src:'photos/lunch-4.jpg',alt:'Guests with plates of food among the plants in the courtyard'}],'presentations':[{src:'photos/presentations-1.jpg',alt:'A speaker at the table beside a slide titled The Problem: Blood Pressure is Poorly Measured'},{src:'photos/presentations-2.jpg',alt:'A presenter beside a slide on clinical trials recruiting from the same small number of sites and patients'},{src:'photos/presentations-3.jpg',alt:'A presenter beside a slide titled Three revenue streams per hospital location'},{src:'photos/presentations-4.jpg',alt:'Two presenters in conversation in front of the screen in the panelled room'},{src:'photos/presentations-5.jpg',alt:'A presenter beside the opening slide, Introduction to Project Galeazzi, the Galvani investment opportunity'}],'lab-tour':[{src:'photos/lab-tour-1.jpg',alt:'Guests walking through a laboratory past benches and incubators'},{src:'photos/lab-tour-2.jpg',alt:'The tour group standing around a steel bench in a lab, smiling for the camera'},{src:'photos/lab-tour-3.jpg',alt:'Guests in a white corridor listening to a researcher explain the work'},{src:'photos/lab-tour-4.jpg',alt:'Guests gathered around a researcher at a desk showing results on a screen'},{src:'photos/lab-tour-5.jpg',alt:'A researcher showing a small device to guests in a lab doorway'}],'evening-reception':[{src:'photos/evening-reception-11.jpg',alt:'Emil Hewage opening the dinner beside a screen reading 2026 annual event and dinner, Towards N of 1 Medicines'},{src:'photos/evening-reception-1.jpg',alt:'Guests chatting by the bar at the evening reception'},{src:'photos/evening-reception-2.jpg',alt:'Two guests talking over glasses of sparkling wine'},{src:'photos/evening-reception-3.jpg',alt:'Guests in conversation near the bar'},{src:'photos/evening-reception-4.jpg',alt:'A speaker addressing the dinner beside a screen reading Neural Digital Frontiers, welcoming Dr Jacques Carolan'},{src:'photos/evening-reception-5.jpg',alt:'The speaker smiling with guests at the dinner table, in front of the bookshelves'},{src:'photos/evening-reception-6.jpg',alt:'Guests in paper crowns at the dinner table beside the Christmas tree'},{src:'photos/evening-reception-7.jpg',alt:'Guests talking over dinner, one in a paper crown'},{src:'photos/evening-reception-8.jpg',alt:'Two guests puzzling over something at the candlelit table'},{src:'photos/evening-reception-9.jpg',alt:'Guests in paper crowns deep in conversation at dinner'},{src:'photos/evening-reception-10.jpg',alt:'A guest mid-conversation at the dinner'}]};
 
 /* ---------- venues (positions traced from the map screenshot, approximate) ---------- */
 const VEN={
  hobson:{name:'The Hobson',front:2.62,px:[1372,659],rot:-1.16,w:15,d:10,kind:'hobson',view:.86},
  bios:{name:'BIOS office',px:[1436,784],rot:-1.16,w:13,d:9,kind:'office',view:.86},
- ibi:{name:'Institute of Biomedical Innovation',short:'IBI',px:[384,182],rot:0,w:17,d:9.5,kind:'lab',front:-2.45,view:.72},
+ ibi:{name:'Institute for Biomedical Innovation',short:'IBI',px:[384,182],rot:0,w:17,d:9.5,kind:'lab',front:-2.45,view:.72},
  hdv:{name:'Hotel du Vin',px:[1188,694],rot:0,w:13,d:8.5,kind:'hotel',front:1.05,view:.72}};
 for(const k in VEN){const v=VEN[k];v.id=k;v.short=v.short||v.name;v.pos=W(v.px[0],v.px[1]);v.c=Math.cos(v.rot);v.sn=Math.sin(v.rot);v.o=0;v.want=0}
 const toW=(v,x,z)=>[v.pos[0]+x*v.c+z*v.sn,v.pos[1]-x*v.sn+z*v.c];
 
 /* ---------- the sessions, in order (printed agenda, 8 December 2026) ---------- */
 const STOPS=[
- {id:'overview',kind:'over',tab:'Overview',title:'Neural Digital Frontiers'},
+ {id:'overview',kind:'over',tab:'In brief',title:'Neural Digital Frontiers'},
  {id:'welcome',kind:'room',v:'hobson',s:'10:00',tab:'Welcome',title:'Welcome & dNIH introduction',setup:'talk',lay:'hTalk',slide:{lines:['Welcome']}},
  {id:'mark-slack',kind:'room',v:'hobson',s:'11:00',tab:'Dr Mark Slack',title:'The Urgent Need for Evidence (Data in Medtech)',who:'Dr Mark Slack',setup:'talk',lay:'hTalk',az:.12,slide:{lines:['The Urgent Need','for Evidence'],foot:'Dr Mark Slack'}},
  {id:'office-tour',kind:'room',v:'bios',s:'12:00',tab:'Office tour & demos',title:'Office tour and hands-on demonstrations',lay:'bDemo',
-  tags:[{x:-.7,z:-4.2,y:3.1,t:'Neurotune live EEG demo'},{x:-6.3,z:0,y:2.7,t:'Kordata Control Room demo'}]},
+  tags:[{x:-.7,z:-4.2,y:3.1,t:'NeuroTune live EEG demo'}]},
  {id:'lunch',kind:'room',v:'hobson',s:'13:40',tab:'Lunch',title:'Lunch',setup:'lunch',lay:'hLunch',az:-.1,slide:{lines:['Neural Digital','Frontiers'],foot:'2026'}},
  {id:'presentations',kind:'room',v:'hobson',s:'14:30',tab:'digital NIH presentations',title:'digital NIH presentations',az:-.2},
- {id:'lab-tour',kind:'room',v:'ibi',s:'16:30',tab:'Lab tour',title:'Lab tour at the Institute of Biomedical Innovation',lay:'iTour'},
+ {id:'lab-tour',kind:'room',v:'ibi',s:'16:30',tab:'Lab tour',title:'Lab tour at the Institute for Biomedical Innovation',lay:'iTour'},
  {id:'evening-reception',kind:'room',v:'hdv',s:'18:00',tab:'Evening reception',title:'Evening reception',lay:'vRec'}];
+
+/* ---------- the story: what happened and why it mattered (from the follow-up email and the recorded talks) ---------- */
+const EMIL='Emil Hewage, founder, BIOS',JAC='Dr Jacques Carolan, over dinner';
+const STORY={
+ 'welcome':{sum:'By 2050, one in ten of us will depend on care that only about twenty places in the world can deliver today.',
+  txt:['Emil Hewage, founder of BIOS, opened the day with that number and with this year’s theme, Towards N of 1 Medicines: treatments designed, tested and tailored for a single patient.','He told the story of his grandmother, who lived with heart failure and opened 15 packs of tablets every morning, with no way for anyone to tell which of them were working. BIOS’ part, he said, is to be “a bit like the railway builder” for the therapies that follow.'],
+  q:[{t:'Maybe she only needed five out of those 15. No one would know.',by:EMIL+', on his grandmother’s medication'},{t:'The reason why we do what we do, and people want us to do what we do, is because the demand for this is inevitable.',by:EMIL}]},
+ 'mark-slack':{sum:'What does it really take to prove that a surgical robot is worth it?',
+  txt:['Dr Mark Slack, co-founder of CMR Surgical, on the evidence a new medical technology needs behind it.']},
+ 'office-tour':{sum:'Guests saw the technology working, live.',
+  txt:['Back at the BIOS office, guests saw NeuroTune running live.','NeuroTune is BIOS’ product for personalised dosing: tuning a nerve-stimulation therapy to one person’s body, rather than giving every patient the same setting.'],
+  q:[{t:'We believe, as BIOS, that the future of neuromodulation is personalized dosing.',by:EMIL}]},
+ 'lunch':{sum:'Lunch in the courtyard at The Hobson, and a chance to compare notes before the afternoon.'},
+ 'presentations':{sum:'Three companies, three pieces of the infrastructure: better measurement, new devices and faster trials.',
+  pts:[['Dr Will Hendren, Qura','what becomes possible when blood pressure stops being an occasional snapshot and becomes a continuous signal.','logo-qura.png','Qura'],['Dr Kris Famm, Galvani Bioelectronics','a new way of tackling chronic inflammation with implantable neuromodulation devices.','logo-galvani.png','Galvani Bioelectronics'],['John Paul Lake, Kordata Dynamics','came from Bakersfield, California, to show how AI can get clinical trials moving at the pace of the science they are meant to test.','logo-kordata.png','Kordata Dynamics']]},
+ 'lab-tour':{sum:'A world first, watched as it happened.',
+  txt:['At the University of Cambridge’s Institute for Biomedical Innovation, Professor George Malliaras’ group and BIOS’ own Lorenz Wernisch showed dopamine stem cells beginning to develop in the brain after a cell therapy injection for Parkinson’s disease.','They showed it in real time, using BIOS’ NeuroTune product. No one, anywhere in the world, had seen it happen before.']},
+ 'evening-reception':{sum:'Miracles are possible. The question now is how they reach everyone.',
+  txt:['Dr Jacques Carolan led a conversation over dinner about where neurotech goes next: how it should be funded, what more and better data could unlock, and where truly patient capital lives.','It was also the first time any of us had seen Emil in a Christmas cracker hat.'],
+  q:[{t:'How do we actually get them to the people that need them the most? How do we scale them?',by:JAC+', on therapies that already work'},{t:'If we can really demonstrate these scaling laws, I actually believe we can build much more effective technologies, and we can actually get them to the people who need them the most.',by:JAC}]}};
+const MOMENTS=[['welcome','A founder’s case for medicine built for one patient, starting with his grandmother’s 15 packs of tablets a day.'],['mark-slack','The co-founder of CMR Surgical on what it really takes to prove a surgical robot is worth it.'],['office-tour','NeuroTune running live, in BIOS’ own office.'],['presentations','Three companies in one sitting: blood pressure read continuously, implants against chronic inflammation, and AI to speed up clinical trials.'],['lab-tour','A world first, in the room: dopamine stem cells developing in the brain, watched as it happened.'],['evening-reception','A frank dinner conversation about who funds neurotech next, with the founder in a paper crown.']];
+const quoteHTML=q=>'<figure class="q"><blockquote>“'+esc(q.t)+'”</blockquote><figcaption>'+(q.by.indexOf('Emil Hewage')===0?'<img src="emil.jpg" alt="">':q.by.indexOf('Dr Jacques Carolan')===0?'<img src="jacques.jpg" alt="">':'')+'<span>'+esc(q.by)+'</span></figcaption></figure>';
+const storyLen=s=>{const y=STORY[s.id];return y?(y.txt||[]).join('').length+(y.q||[]).reduce((t,q)=>t+q.t.length,0)+(y.pts?400:0):0};
+function storyHTML(s){const y=STORY[s.id];if(!y)return'';const n=(y.txt||[]).join('').length+(y.q||[]).reduce((t,q)=>t+q.t.length,0)+(y.pts?400:0);let h='<p class="sum'+(n<200?' big':'')+'">'+esc(y.sum)+'</p>';
+ (y.txt||[]).forEach(t=>h+='<p class="txt'+(n<200?' big':'')+'">'+esc(t)+'</p>');
+ if(y.pts)h+='<ul class="pts">'+y.pts.map(p=>'<li>'+(p[2]?'<span class="plogo"><img src="'+p[2]+'" alt="'+esc(p[3])+' logo"></span>':'')+'<b>'+esc(p[0])+'</b> '+esc(p[1])+'</li>').join('')+'</ul>';
+ (y.q||[]).forEach(q=>h+=quoteHTML(q));return h}
+function coverHTML(){const id=k=>STOPS.find(s=>s.id===k);
+ let h='<div class="cover"><div class="hero"><div class="hmain"><div class="when">Cambridge · 8 December 2026</div>'
+ +'<h2 class="hook">Guests watched dopamine stem cells begin to develop in the brain, in real time.</h2>'
+ +'<p class="stand">It followed a cell therapy injection for Parkinson’s disease, and no one, anywhere in the world, had seen it happen before. That was one moment of Neural Digital Frontiers 2026.</p>'
+ +'<div class="cta"><button id="cGo" class="row2">Walk through the day →</button></div></div>'
+ +'<figure class="emil"><img src="emil.jpg" alt="Emil Hewage"><blockquote>“There are really subtle preferences that every person’s body has. There’s a neural footprint, there’s a sweet spot.”</blockquote><figcaption><b>Emil Hewage</b>Founder, BIOS</figcaption></figure></div>'
+ +'<div class="pair"><button class="row pcard" data-i="'+id('lab-tour').i+'"><img src="photos/lab-tour-4.jpg" alt="Guests gathered around a researcher showing results on a screen"><span><b>16:30 · The lab tour</b>At the Institute for Biomedical Innovation</span></button><button class="row pcard" data-i="'+id('evening-reception').i+'"><img src="photos/evening-reception-11.jpg" alt="Emil Hewage opening the dinner beside a screen reading Towards N of 1 Medicines"><span><b>18:00 · Dinner at Hotel du Vin</b>Emil opens the evening</span></button></div>'
+ +'<h3 class="mh">What you missed, in six moments</h3><ol class="mgrid">';
+ MOMENTS.forEach((m,k)=>{const x=id(m[0]);h+='<li><button class="row mcard" data-i="'+x.i+'"><span class="mn">0'+(k+1)+'</span><span class="mw">'+x.s+' · '+esc(whereOf(x))+'</span><span class="mt">'+esc(m[1])+'</span><span class="mgo">See this part →</span></button></li>'});
+ h+='</ol>'
+ +'<section class="band"><div class="bt"><h3>What is Neural Digital Frontiers?</h3><p>Neural Digital Frontiers is the annual event hosted by BIOS and supported by digital NIH and Cambridge Applied Research. This year’s theme was <b>Towards N of 1 Medicines</b>: treatments designed, tested and tailored for a single patient.</p><p>Medicine for one will only reach everyone if somebody builds the infrastructure to carry it. Many of those builders were in the room.</p></div>'
+ +'<div class="bn"><span class="bk">By 2050</span><b>1 in 10</b><p>of us will depend on care that is delivered today in only <em>about 20 places</em> in the world.</p></div></section>';
+ return h+'</div>'}
 const N=STOPS.length;
 STOPS.forEach((s,i)=>{s.i=i;s.ext=s.kind==='room'&&s.v!=='bios';s.demo=false;if(s.s)s.t0=tm(s.s);s.dur=10;s.dwell=s.kind==='over'?5:8});
 const whereOf=s=>s.kind==='over'?'Cambridge':s.kind==='room'?VEN[s.v].name:VEN[s.from].short+' → '+VEN[s.to].short;
@@ -267,14 +423,12 @@ function renderSteps(){$('#steps').innerHTML=STOPS.map(s=>'<button class="st" da
 function photosHTML(s){const ph=PHOTOS[s.id]||[];
  if(!ph.length)return'<div class="phg" aria-hidden="true">'+[0,1,2].map(()=>'<div class="pht"></div>').join('')+'</div>';
  return'<p class="phint">Select any photo to view it full size.</p><div class="phg">'+ph.map((p,k)=>'<button class="phb" data-ph="'+k+'" aria-label="Open photo'+(p.alt?': '+esc(p.alt):'')+'"><img src="'+esc(p.src)+'" alt="'+esc(p.alt||'')+'" loading="lazy"></button>').join('')+'</div>'}
-function renderPanel(){const s=STOPS[CUR];
- let h='<div class="card"><div class="when">'+esc(whenLine(s))+'</div><h2>'+esc(s.title)+'</h2>';
- if(s.who)h+='<div class="who">'+esc(s.who)+'</div>';
- if(s.kind==='over')h+='<p class="cnote">For those who missed it, here’s a recap of the day, with photos along the way.</p><p class="cnote">2026 annual event and dinner, hosted by BIOS.</p>';
- else h+='<h3>Photos</h3>'+photosHTML(s);
- h+='</div><h3>The day</h3><ol class="next">';
- for(const x of STOPS){if(x.kind==='over')continue;h+='<li><button class="row" data-i="'+x.i+'"'+(x.i===CUR?' aria-current="true"':'')+'><time>'+(x.group&&x.gi>1?'':x.s)+'</time><span>'+esc(x.who?x.who+': '+x.title:x.title)+'<small>'+esc(whereOf(x))+'</small></span></button></li>'}
- $('#pbody').innerHTML=h+'</ol>'}
+function renderPanel(){const s=STOPS[CUR];let h;$('.app').classList.toggle('over',s.kind==='over');
+ if(s.kind==='over')h=coverHTML();
+ else{h='<div class="card sess"><div class="when">'+esc(whenLine(s))+'</div><h2>'+esc(s.title)+'</h2>';
+  if(s.who)h+='<div class="who">'+esc(s.who)+'</div>';
+  h+='<div class="sgrid'+(storyLen(s)<200?' stack':'')+'"><div class="scol"><h3>In short</h3>'+storyHTML(s)+'</div><div class="pcol"><h3>Photos</h3>'+photosHTML(s)+'</div></div></div>'}
+ $('#pbody').innerHTML=h;const pn=$('.panel');if(pn&&getComputedStyle(pn).overflowY!=='visible')pn.scrollTop=0}
 function renderHud(){const s=STOPS[CUR];
  $('#when').textContent=whenLine(s);$('#phase').textContent=s.title;$('#nextl').textContent=s.kind==='over'?"For those who missed it, here’s a recap of the day, with photos along the way.":s.who||'';
  const nav=$('#steps');nav.querySelectorAll('.st').forEach(b=>{const on=+b.dataset.i===CUR;if(on){b.setAttribute('aria-current','true');const l=b.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+b.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=Math.max(0,l-40)}else b.removeAttribute('aria-current')});
@@ -290,16 +444,18 @@ function go(i,o){i=clamp(i,0,N-1);if(o&&o.user&&playing)setPlay(false);const ch=
 const next=()=>{if(CUR<N-1)go(CUR+1);else setPlay(false)};
 $('#bPlay').onclick=()=>{if(!playing&&CUR===N-1)go(0);setPlay(!playing)};
 $('#bPrev').onclick=$('#tPrev').onclick=()=>go(CUR-1,{user:1});$('#bNext').onclick=$('#tNext').onclick=()=>go(CUR+1,{user:1});
-$('#bSign').onclick=()=>{$('#signup').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>$('#sgn').focus({preventScroll:true}),reduce?0:450)};
+const app=$('.app'),bW=$('#bWide');function setWide(w,save){app.classList.toggle('narrow',!w);bW.setAttribute('aria-pressed',w);bW.setAttribute('aria-label',w?'Make the map bigger':'Make the story and photos bigger');bW.title=w?'Bigger map':'Bigger story and photos';if(save)try{localStorage.setItem('ndf-wide',w?'1':'0')}catch(e){}}
+let wide0=true;try{wide0=localStorage.getItem('ndf-wide')!=='0'}catch(e){}setWide(wide0);bW.onclick=()=>setWide(app.classList.contains('narrow'),1);
+const sgd=$('#signup');$('#bSign').onclick=()=>{if(sgd.showModal)sgd.showModal();else sgd.setAttribute('open','');setTimeout(()=>$('#sgn').focus(),50)};$('#sgx').onclick=()=>sgd.close();sgd.addEventListener('click',e=>{if(e.target===sgd)sgd.close()});
 $('#sgf').addEventListener('submit',e=>{e.preventDefault();const n=$('#sgn').value.trim(),m=$('#sge').value.trim();if(!n||!m)return;
  const url='mailto:john@digital.nih.llc?subject='+encodeURIComponent('Sign-up for the next Neural Digital Frontiers event')+'&body='+encodeURIComponent('Please add me to the list for the next event.\n\nFull name: '+n+'\nEmail address: '+m+'\n');
  const msg=$('#sgmsg');msg.hidden=false;msg.innerHTML='Thanks, '+esc(n)+'. An email to john@digital.nih.llc with your details should now be open: press send to finish. If nothing opened, <a id="sgl" target="_blank" rel="noopener">open the email here</a>.';$('#sgl').href=url;
  try{const w=window.open(url,'_blank');if(!w)location.href=url}catch(err){try{location.href=url}catch(e2){}}});
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)go(+b.dataset.i,{user:1})});
-$('#pbody').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){go(+r.dataset.i,{user:1,list:1});return}const p=e.target.closest('.phb');if(p){if(playing)setPlay(false);openPhoto(+p.dataset.ph)}});
+$('#pbody').addEventListener('click',e=>{if(e.target.closest('#cGo')){go(1,{user:1});return}if(e.target.closest('#cSign')){$('#bSign').onclick();return}const r=e.target.closest('.row');if(r){go(+r.dataset.i,{user:1,list:1});return}const p=e.target.closest('.phb');if(p){if(playing)setPlay(false);openPhoto(+p.dataset.ph)}});
 addEventListener('hashchange',()=>{const i=STOPS.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==CUR)go(i,{user:1})});
 addEventListener('keydown',e=>{if(!$('#lbx').hidden){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowRight')stepPhoto(1);else if(e.key==='ArrowLeft')stepPhoto(-1);return}
- if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(e.target.closest&&e.target.closest('input,textarea'))return;if($('#signup').open)return;
  if(e.key==='ArrowRight'){e.preventDefault();go(CUR+1,{user:1})}else if(e.key==='ArrowLeft'){e.preventDefault();go(CUR-1,{user:1})}});
 
 /* photo viewer */
@@ -756,7 +912,7 @@ function light(t){const h=t/60,day=smooth(7.85,8.9,h)*(1-smooth(15.25,16.45,h)),
 /* camera */
 const sph=new THREE.Spherical(),off=new V3();
 function setGoal(){const s=STOPS[CUR];
- if(s.kind==='over'){goal.c.set(12,0,-12);goal.dist=215*Math.max(1,1.15/cam.aspect);goal.az=1.38;goal.pol=1.1}
+ if(s.kind==='over'){goal.c.set(12,0,-12);goal.dist=215*Math.max(1,1.15/cam.aspect)*(cam.aspect<.8?1.22:1);goal.az=1.38;goal.pol=1.1}
  else if(s.demo){const v=VEN[s.v];goal.c.set(v.pos[0],0,v.pos[1]);goal.dist=fit(34);goal.az=-.45;goal.pol=.78}
  else if(s.ext){const v=VEN[s.v];goal.c.set(v.pos[0],v.h*.35,v.pos[1]);goal.dist=fit(Math.hypot(v.w,v.d)*.62);goal.az=v.front+v.rot+(s.az||0);goal.pol=1.12}
  else if(s.kind==='room'){const v=VEN[s.v];goal.c.set(v.pos[0],.9,v.pos[1]);goal.dist=fit(Math.hypot(v.w,v.d)*.48);goal.az=v.view+v.rot+(s.az||0);goal.pol=.92}
